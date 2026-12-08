@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcecf0">
+<title>A Little Friendship Story ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --pink: #ef8ba9;
+  --dark-pink: #df668e;
+  --cream: #fffaf4;
+  --text: #57413e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 14px;
+  display: grid;
+  place-items: center;
+  font-family: 'Nunito', sans-serif;
+  background:
+    radial-gradient(circle at 10% 15%, #ffe0e9 0 3%, transparent 25%),
+    radial-gradient(circle at 90% 85%, #f9dce7 0 3%, transparent 25%),
+    #fcecf0;
+  overflow-x: hidden;
+  color: var(--text);
+}
+
+.decor {
+  position: fixed;
+  pointer-events: none;
+  font-size: 24px;
+  opacity: .6;
+  animation: floatDecor 5s ease-in-out infinite;
+}
+
+.d1 { top: 9%; left: 8%; }
+.d2 { top: 20%; right: 8%; animation-delay: 1s; }
+.d3 { bottom: 12%; left: 12%; animation-delay: 2s; }
+.d4 { bottom: 18%; right: 10%; animation-delay: .5s; }
+
+@keyframes floatDecor {
+  50% { transform: translateY(-18px) rotate(12deg); }
+}
+
+.card {
+  width: min(100%, 520px);
+  min-height: 490px;
+  background: var(--cream);
+  border: 3px solid white;
+  border-radius: 30px;
+  padding: 27px 19px 25px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 55px #b9788b24, 0 4px 12px #b9788b15;
+  overflow: hidden;
+}
+
+.card::before,
+.card::after {
+  content: "♡";
+  position: absolute;
+  color: #f5c4d2;
+  font-size: 55px;
+  opacity: .5;
+}
+
+.card::before {
+  top: 65px;
+  left: -13px;
+}
+
+.card::after {
+  bottom: 70px;
+  right: -12px;
+}
+
+.top-tag {
+  display: inline-block;
+  padding: 7px 17px;
+  border-radius: 30px;
+  background: #fde3eb;
+  color: #d77c9a;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: clamp(23px, 6vw, 32px);
+  line-height: 1.25;
+  color: #654a47;
+  margin: 17px 0 3px;
+  font-weight: 900;
+}
+
+.subtitle {
+  color: #b59a98;
+  font-size: 13px;
+  margin: 7px 0 0;
+}
+
+/* SMALLER CARTOON BEARS */
+
+.scene {
+  width: 100%;
+  max-width: 330px;
+  height: 220px;
+  margin: 12px auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+.scene svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.brown-bear {
+  transform-origin: 132px 165px;
+  animation: brownMove 3.5s ease-in-out infinite;
+}
+
+.white-bear {
+  transform-origin: 229px 165px;
+  animation: whiteMove 3.5s ease-in-out infinite;
+}
+
+@keyframes brownMove {
+  0%, 15%, 100% {
+    transform: translateX(-8px) rotate(-2deg);
+  }
+  45%, 75% {
+    transform: translateX(7px) rotate(2deg);
+  }
+}
+
+@keyframes whiteMove {
+  0%, 15%, 100% {
+    transform: translateX(8px) rotate(2deg);
+  }
+  45%, 75% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+}
+
+.heart-float {
+  transform-origin: center;
+  animation: heartFloat 2s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+  50% {
+    transform: translateY(-13px) scale(1.2);
+  }
+}
+
+.speech {
+  position: absolute;
+  top: 2px;
+  right: 12%;
+  z-index: 3;
+  background: white;
+  border: 1.5px solid #e8d4d5;
+  border-radius: 18px;
+  padding: 7px 12px;
+  font-size: 10px;
+  color: #a47e82;
+  box-shadow: 0 3px 8px #00000008;
+  animation: speechMove 2s infinite;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 18px;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-right: 1px solid #e8d4d5;
+  border-bottom: 1px solid #e8d4d5;
+  transform: rotate(45deg);
+}
+
+@keyframes speechMove {
+  50% { transform: translateY(-5px); }
+}
+
+.question {
+  font-size: clamp(21px, 5vw, 30px);
+  font-weight: 900;
+  line-height: 1.35;
+  margin: 4px auto 9px;
+  max-width: 440px;
+  color: #493b3b;
+  position: relative;
+  z-index: 2;
+}
+
+.question span {
+  color: var(--dark-pink);
+}
+
+.hint {
+  font-size: 12px;
+  color: #b9a0a0;
+  margin: 8px 0 20px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  min-height: 50px;
+  position: relative;
+  z-index: 5;
+}
+
+.btn {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 29px;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 15px;
+  color: white;
+  background: linear-gradient(135deg, #f5a4bd, #e8759c);
+  box-shadow: 0 6px 14px #e8759c40;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.btn:active {
+  transform: scale(.95);
+}
+
+#no {
+  background: linear-gradient(135deg, #d9b8c3, #c89aa9);
+  box-shadow: 0 5px 12px #c89aa933;
+}
+
+.footer {
+  font-size: 11px;
+  color: #c1a5a5;
+  margin-top: 24px;
+  letter-spacing: .5px;
+}
+
+#success {
+  display: none;
+  position: relative;
+  z-index: 2;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#success h2 {
+  color: #df7196;
+  font-size: 34px;
+  margin: 12px 0 5px;
+  font-weight: 900;
+}
+
+#success p {
+  color: #a9898d;
+  font-size: 15px;
+  margin: 8px;
+}
+
+.success-scene {
+  max-width: 350px;
+  margin: auto;
+}
+
+.success-scene svg {
+  width: 100%;
+}
+
+.confetti {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  font-size: 23px;
+  animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(-20px) rotate(0deg) scale(.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(360deg) scale(1.2);
+  }
+}
+
+.restart {
+  margin-top: 18px;
+  background: #f5a4bd;
+}
+
+@media (max-width: 380px) {
+  .card { padding: 22px 12px; }
+  .scene { height: 210px; }
+  .btn { padding: 12px 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decor d1">♡</div>
+<div class="decor d2">✦</div>
+<div class="decor d3">💕</div>
+<div class="decor d4">✧</div>
+
+<main class="card">
+
+<div id="questionScreen">
+
+  <div class="top-tag">A LITTLE FRIENDSHIP STORY ♡</div>
+
+  <h1>Hey, you! <span style="color:#e8759c">♡</span></h1>
+
+  <p class="subtitle">I have a tiny question for you...</p>
+
+  <div class="scene">
+
+    <div class="speech">Reply me ♡</div>
+
+    <svg viewBox="0 0 360 245"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="brownFur" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f5c9a6"/>
+          <stop offset="100%" stop-color="#bd805d"/>
+        </linearGradient>
+
+        <linearGradient id="whiteFur" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#e9e2df"/>
+        </linearGradient>
+
+        <filter id="bearShadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+          <feOffset dy="3"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope=".15"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <ellipse cx="180" cy="215" rx="100" ry="8"
+               fill="#eee2df"/>
+
+      <!-- WHITE BEAR -->
+      <g class="white-bear" filter="url(#bearShadow)">
+
+        <ellipse cx="229" cy="180" rx="38" ry="43"
+                 fill="url(#whiteFur)"
+                 stroke="#806052" stroke-width="2"/>
+
+        <circle cx="202" cy="77" r="13" fill="#765143"/>
+        <circle cx="202" cy="77" r="7" fill="#f4c9c6"/>
+
+        <circle cx="255" cy="77" r="13" fill="#765143"/>
+        <circle cx="255" cy="77" r="7" fill="#f4c9c6"/>
+
+        <ellipse cx="229" cy="117" rx="43" ry="45"
+                 fill="url(#whiteFur)"
+                 stroke="#806052" stroke-width="2"/>
+
+        <ellipse cx="214" cy="118" rx="3.3" ry="4.5"
+                 fill="#493632"/>
+        <ellipse cx="244" cy="118" rx="3.3" ry="4.5"
+                 fill="#493632"/>
+
+        <circle cx="215" cy="116.5" r="1.2" fill="white"/>
+        <circle cx="245" cy="116.5" r="1.2" fill="white"/>
+
+        <ellipse cx="207" cy="132" rx="9" ry="6"
+                 fill="#f6b4b9" opacity=".85"/>
+        <ellipse cx="251" cy="132" rx="9" ry="6"
+                 fill="#f6b4b9" opacity=".85"/>
+
+        <ellipse cx="229" cy="132" rx="7" ry="5"
+                 fill="#edb5b0"/>
+
+        <path d="M224 136 Q229 143 234 136"
+              fill="none" stroke="#745148"
+              stroke-width="1.7" stroke-linecap="round"/>
+
+        <path d="M204 165 Q179 154 166 139"
+              fill="none" stroke="#f4eeeb"
+              stroke-width="13" stroke-linecap="round"/>
+
+        <path d="M204 165 Q179 154 166 139"
+              fill="none" stroke="#806052"
+              stroke-width="1.5" stroke-linecap="round"/>
+
+      </g>
+
+      <!-- BROWN BEAR -->
+      <g class="brown-bear" filter="url(#bearShadow)">
+
+        <ellipse cx="132" cy="181" rx="39" ry="43"
+                 fill="url(#brownFur)"
+                 stroke="#85543c" stroke-width="2"/>
+
+        <circle cx="105" cy="77" r="13" fill="#805038"/>
+        <circle cx="105" cy="77" r="7" fill="#e6b18f"/>
+
+        <circle cx="158" cy="77" r="13" fill="#805038"/>
+        <circle cx="158" cy="77" r="7" fill="#e6b18f"/>
+
+        <ellipse cx="132" cy="117" rx="44" ry="46"
+                 fill="url(#brownFur)"
+                 stroke="#85543c" stroke-width="2"/>
+
+        <ellipse cx="117" cy="118" rx="3.5" ry="4.5"
+                 fill="#51382e"/>
+        <ellipse cx="147" cy="118" rx="3.5" ry="4.5"
+                 fill="#51382e"/>
+
+        <circle cx="118" cy="116.5" r="1.2" fill="white"/>
+        <circle cx="148" cy="116.5" r="1.2" fill="white"/>
+
+        <ellipse cx="110" cy="133" rx="9" ry="6"
+                 fill="#ffc98e"/>
+        <ellipse cx="154" cy="133" rx="9" ry="6"
+                 fill="#ffc98e"/>
+
+        <ellipse cx="132" cy="133" rx="8" ry="6"
+                 fill="#f4d0b1"/>
+
+        <path d="M127 137 Q132 144 137 137"
+              fill="none" stroke="#694333"
+              stroke-width="1.7" stroke-linecap="round"/>
+
+        <rect x="119" y="158" width="25" height="34"
+              rx="5" fill="#80d1ed"
+              stroke="#548ba9" stroke-width="1.8"/>
+
+        <circle cx="131.5" cy="163" r="1.5" fill="#427995"/>
+        <circle cx="131.5" cy="186" r="1.5" fill="white"/>
+
+        <path d="M114 166 L121 174"
+              stroke="#e4ad88" stroke-width="9"
+              stroke-linecap="round"/>
+
+      </g>
+
+      <g class="heart-float">
+        <text x="173" y="72" font-size="19" fill="#ee86a7">♥</text>
+      </g>
+
+      <text x="285" y="112" font-size="16" fill="#efa1b7">♡</text>
+      <text x="65" y="116" font-size="15" fill="#efa1b7">✦</text>
+
+    </svg>
+  </div>
+
+  <div class="question">
+    Do you like being friends with me, <span>mate?</span>
+  </div>
+
+  <p class="hint">Choose wisely... hehe ♡</p>
+
+  <div class="buttons">
+    <button class="btn" onclick="sayYes()">YES ♡</button>
+    <button class="btn" id="no" onclick="runAway()">NO</button>
+  </div>
+
+  <div class="footer">
+    MADE WITH A LITTLE BIT OF LOVE ♡
+  </div>
+
+</div>
+
+<!-- HAPPY ENDING -->
+
+<div id="success">
+
+  <div class="top-tag">THE HAPPY ENDING ♡</div>
+
+  <h2>YAYYYYY! ♡</h2>
+
+  <p>You just made two little bears very happy!</p>
+
+  <div class="success-scene">
+
+    <svg viewBox="0 0 350 245"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <ellipse cx="175" cy="221" rx="120" ry="10"
+               fill="#f0e3df"/>
+
+      <g>
+        <ellipse cx="139" cy="171" rx="55" ry="59"
+                 fill="#d99d77"
+                 stroke="#87583d" stroke-width="2.5"/>
+
+        <circle cx="101" cy="66" r="15" fill="#86553d"/>
+        <circle cx="169" cy="66" r="15" fill="#86553d"/>
+
+        <ellipse cx="136" cy="119" rx="58" ry="61"
+                 fill="#e9b48e"
+                 stroke="#87583d" stroke-width="2.5"/>
+
+        <circle cx="117" cy="120" r="4" fill="#49342e"/>
+        <circle cx="155" cy="120" r="4" fill="#49342e"/>
+
+        <ellipse cx="103" cy="138" rx="12" ry="8"
+                 fill="#ffc1a4"/>
+        <ellipse cx="169" cy="138" rx="12" ry="8"
+                 fill="#ffc1a4"/>
+
+        <ellipse cx="136" cy="140" rx="10" ry="7"
+                 fill="#efb6aa"/>
+
+        <path d="M129 144 Q136 152 143 144"
+              stroke="#654034" stroke-width="2"
+              fill="none" stroke-linecap="round"/>
+      </g>
+
+      <g>
+        <ellipse cx="211" cy="174" rx="53" ry="57"
+                 fill="#fff" stroke="#765044"
+                 stroke-width="2.5"/>
+
+        <circle cx="174" cy="69" r="15" fill="#765044"/>
+        <circle cx="248" cy="69" r="15" fill="#765044"/>
+
+        <ellipse cx="210" cy="121" rx="59" ry="62"
+                 fill="#fffdfb"
+                 stroke="#765044" stroke-width="2.5"/>
+
+        <circle cx="190" cy="122" r="4" fill="#493531"/>
+        <circle cx="230" cy="122" r="4" fill="#493531"/>
+
+        <ellipse cx="178" cy="141" rx="12" ry="8"
+                 fill="#f5b8ba"/>
+        <ellipse cx="242" cy="141" rx="12" ry="8"
+                 fill="#f5b8ba"/>
+
+        <ellipse cx="210" cy="141" rx="9" ry="7"
+                 fill="#eab2b1"/>
+
+        <path d="M204 146 Q210 153 216 146"
+              fill="none" stroke="#65453d"
+              stroke-width="2"/>
+      </g>
+
+      <path d="M113 166 Q166 209 215 169"
+            fill="none" stroke="#d99d77"
+            stroke-width="17" stroke-linecap="round"/>
+
+      <path d="M244 163 Q194 215 149 177"
+            fill="none" stroke="#fff"
+            stroke-width="17" stroke-linecap="round"/>
+
+      <text x="150" y="37" font-size="27">💕</text>
+      <text x="62" y="90" font-size="19">♡</text>
+      <text x="270" y="105" font-size="19">✧</text>
+
+    </svg>
+
+  </div>
+
+  <h2>Best mates forever!</h2>
+  <p>I'm so glad we're friends! 🥹</p>
+  <p>Sending you the biggest bear hug ♡</p>
+
+  <button class="btn restart" onclick="restart()">
+    AGAIN? ↻
+  </button>
+
+  <div class="footer">A FRIENDSHIP STORY ♡</div>
+
+</div>
+
+</main>
+
+<script>
+
+const noButton = document.getElementById("no");
+
+function runAway() {
+  const margin = 15;
+
+  const maxX = window.innerWidth -
+    noButton.offsetWidth - margin;
+
+  const maxY = window.innerHeight -
+    noButton.offsetHeight - margin;
+
+  noButton.style.position = "fixed";
+  noButton.style.zIndex = "100";
+
+  noButton.style.left =
+    Math.max(margin, Math.random() * maxX) + "px";
+
+  noButton.style.top =
+    Math.max(margin, Math.random() * maxY) + "px";
+}
+
+noButton.addEventListener("pointerenter", runAway);
+
+function createConfetti() {
+
+  const symbols = ["💕", "♡", "♥", "✦", "🌸", "✨"];
+
+  for (let i = 0; i < 35; i++) {
+
+    const item = document.createElement("div");
+
+    item.className = "confetti";
+
+    item.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.top = "-30px";
+
+    item.style.animationDelay =
+      Math.random() * 1.5 + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 5000);
+  }
+}
+
+function sayYes() {
+
+  document.getElementById("questionScreen").style.display = "none";
+
+  document.getElementById("success").style.display = "block";
+
+  createConfetti();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function restart() {
+
+  document.getElementById("success").style.display = "none";
+
+  document.getElementById("questionScreen").style.display = "block";
+
+  noButton.removeAttribute("style");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+</script>
+
+</body>
+</html>
